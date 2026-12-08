@@ -27,7 +27,7 @@ jobs:
     if: |
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.conclusion == 'failure'
-    uses: ./.github/workflows/PullRequestFormattingValidatorPost.yml
+    uses: makubacki/patina-devops/.github/workflows/PullRequestFormattingValidatorPost.yml@pr_val_label_issues_no_target_test
     with:
       head-sha: ${{ github.event.workflow_run.head_sha }}
       triggering-run-id: ${{ github.event.workflow_run.id }}
