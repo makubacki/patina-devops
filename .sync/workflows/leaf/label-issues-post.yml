@@ -8,7 +8,6 @@
 # SPDX-License-Identifier: Apache-2.0
 ##
 
-{%- import '../../Version.njk' as sync_version -%}
 {%- raw -%}
 
 name: Apply Issue and PR Labels Post
@@ -36,8 +35,7 @@ jobs:
       github.event_name == 'issues' ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request')
-    uses: OpenDevicePartnership/patina-devops/.github/workflows/Labeler.yml@{% endraw %}{{ sync_version.patina_devops_sha }} # {{ sync_version.patina_devops }}
-{% raw %}
+    uses: makubacki/patina-devops/.github/workflows/Labeler.yml@pr_val_label_issues_no_target_test
     with:
       head-sha: ${{ github.event.workflow_run.head_sha }}
       triggering-run-id: ${{ github.event.workflow_run.id || 0 }}
